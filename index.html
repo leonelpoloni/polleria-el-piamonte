@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Piamonte</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    .btn-whatsapp-float {
+      position: fixed;
+      top: 90px;
+      right: 15px;
+      width: 45px;
+      height: 45px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 99999;
+      text-decoration: none;
+    }
+
+    .btn-whatsapp-float img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .whatsapp-container {
+      position: fixed;
+      top: 70px;
+      right: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      z-index: 99999;
+    }
+
+    .whatsapp-text {
+      margin-right: 0;
+      background: #25D366;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 20px 14px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .seccion-titulo {
+      font-size: 26px;
+      margin: 10px 0 18px;
+      text-align: center;
+    }
+
+    .estado-stock {
+      text-align: center;
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sin-imagen {
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ececec;
+      color: #666;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .card-contenido {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .peso,
+    .precio-kg,
+    .numero-pollo {
+      margin: 4px 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .numero-pollo {
+      font-weight: bold;
+      color: #1565c0;
+    }
+
+    .precio-total {
+      margin: 10px 0;
+      font-size: 22px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-agregar {
+      background: #2ecc71;
+      color: white;
+    }
+
+    .btn-agregar:hover {
+      background: #27ae60;
+    }
+
+    .btn-agregar:disabled {
+      background: #95a5a6;
+      cursor: not-allowed;
+    }
+
+    .btn-azul {
+      background: #3498db;
+      color: white;
+    }
+
+    .btn-azul:hover {
+      background: #2980b9;
+    }
+
+    .carrito-box,
+    .info-box,
+    .admin-box,
+    .multiple-box {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .multiple-box {
+      border: 2px solid #3498db;
+      background: #f7fbff;
+    }
+
+    .carrito-box h2,
+    .info-box h2,
+    .admin-box h2,
+    .multiple-box h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .item-carrito,
+    .item-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      font-size: 16px;
+    }
+
+    .item-carrito:last-child,
+    .item-admin:last-child {
+      border-bottom: none;
+    }
+
+    .item-texto-admin,
+    .item-texto-carrito {
+      flex: 1;
+    }
+
+    .acciones-pedido-admin {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-quitar,
+    .btn-quitar-carrito,
+    .btn-eliminar-admin,
+    .btn-cerrar-admin,
+    .btn-pedido-entregado,
+    .btn-pedido-liberar {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-quitar:hover,
+    .btn-quitar-carrito:hover,
+    .btn-eliminar-admin:hover,
+    .btn-cerrar-admin:hover,
+    .btn-pedido-entregado:hover,
+    .btn-pedido-liberar:hover {
+      background: #c0392b;
+    }
+
+    .btn-pedido-entregado {
+      background: #2ecc71;
+    }
+
+    .btn-pedido-entregado:hover {
+      background: #27ae60;
+    }
+
+    .btn-pedido-liberar {
+      background: #f39c12;
+    }
+
+    .btn-pedido-liberar:hover {
+      background: #d68910;
+    }
+
+    .btn-pedido-entregado:disabled,
+    .btn-pedido-liberar:disabled {
+      background: #95a5a6;
+      cursor: not-allowed;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 13px;
+      width: 100%;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1faa52;
+    }
+
+    .vacio {
+      color: #777;
+      font-size: 16px;
+    }
+
+    .info-box p,
+    .multiple-box p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .metodos-pago {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    details.pago-item {
+      border: 1px solid #dfe6e9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafafa;
+    }
+
+    details.pago-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #fff;
+    }
+
+    details.pago-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pago-contenido {
+      padding: 0 15px 15px;
+      font-size: 15px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .admin-box {
+      display: none;
+      border: 2px dashed #2ecc71;
+    }
+
+    .admin-box.activo {
+      display: block;
+    }
+
+    .admin-box input,
+    .multiple-box input,
+    .carrito-box input,
+    .carrito-box select {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .admin-acciones {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .contador-admin {
+      font-size: 17px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 12px;
+    }
+
+    .admin-texto,
+    .texto-chico {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .precio-preview,
+    .multiple-preview {
+      margin: 10px 0 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #2c3e50;
+      background: #f8f9fa;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .mensaje {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .mensaje.ok {
+      display: block;
+      background: #eafaf1;
+      color: #1d6f42;
+      border: 1px solid #b7e4c7;
+    }
+
+    .mensaje.error {
+      display: block;
+      background: #fdecec;
+      color: #b03a2e;
+      border: 1px solid #f5b7b1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+      margin-top: 30px;
+    }
+
+    @media (min-width: 700px) {
+      .productos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card img,
+      .sin-imagen {
+        height: 150px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .productos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card img,
+      .sin-imagen {
+        height: 170px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .productos {
+        gap: 10px;
+      }
+
+      .card img,
+      .sin-imagen {
+        height: 105px;
+      }
+
+      .card-contenido {
+        padding: 8px;
+      }
+
+      .card h3 {
+        font-size: 17px;
+      }
+
+      .peso,
+      .precio-kg,
+      .numero-pollo {
+        font-size: 13px;
+      }
+
+      .precio-total {
+        font-size: 19px;
+      }
+
+      .btn {
+        font-size: 13px;
+        padding: 9px;
+      }
+
+      .item-carrito,
+      .item-admin {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-quitar,
+      .btn-quitar-carrito,
+      .btn-eliminar-admin,
+      .btn-pedido-entregado,
+      .btn-pedido-liberar {
+        width: 100%;
+      }
+
+      .acciones-pedido-admin {
+        width: 100%;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="headerAdmin">
+    <div style="display:flex; align-items:center; justify-content:center; gap:15px;">
+      <img src="logo.png" style="width:280px; height:auto;" alt="Logo El Piamonte">
+      <div>
+        <h1 style="margin:0; font-size:34px;">El Piamonte</h1>
+        <p style="margin:0;">Venta de pollos frescos</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <div id="mensaje" class="mensaje"></div>
+
+    <div id="adminPanel">
+      <div class="admin-box" id="panelOculto">
+        <div class="admin-acciones">
+          <button class="btn-cerrar-admin" id="btnCerrarAdmin">Cerrar panel</button>
+        </div>
+
+        <h2>🔒 Panel oculto</h2>
+        <div class="contador-admin" id="contadorAdmin">Pollos cargados: 0 / 100</div>
+        <div class="admin-texto">
+          Podés cargar hasta 100 pollos.<br>
+          Precio automático: menos de 3,5 kg = $4.500/kg | 3,5 kg o más = $4.000/kg
+        </div>
+
+        <input type="text" id="nombreAdmin" placeholder="Nombre del pollo (opcional)">
+        <input type="number" id="pesoAdmin" step="0.001" placeholder="Peso en kg. Ej: 2.8">
+        <input type="text" id="imagenAdmin" placeholder="URL de imagen (opcional)">
+
+        <div class="precio-preview" id="precioPreview">Precio por kg: $0 | Total: $0</div>
+
+        <button class="btn btn-agregar" id="btnAgregarAdmin">Agregar pollo</button>
+
+        <h2 style="margin-top:25px;">Pollos cargados</h2>
+        <div id="listaAdmin"></div>
+
+        <h2 style="margin-top:25px;">Pedidos recibidos</h2>
+        <div id="listaPedidosAdmin"></div>
+      </div>
+    </div>
+
+    <h2 class="seccion-titulo">Pollos disponibles</h2>
+    <div class="estado-stock" id="estadoStock">Stock disponible: 0 pollos</div>
+
+    <div class="productos" id="productos"></div>
+
+    <div class="multiple-box">
+      <h2>📦 Compra múltiple</h2>
+      <p class="texto-chico">
+        Si querés comprar más de un pollo, escribí los números separados por coma.<br>
+        Ejemplo: 1,3,5
+      </p>
+
+      <input type="text" id="inputNumeros" placeholder="Ej: 1,2,3">
+
+      <div class="multiple-preview" id="resultadoMayorista">
+        Resultado: -
+      </div>
+
+      <button class="btn btn-azul" id="btnProcesarNumeros">Calcular compra</button>
+      <button class="btn btn-agregar" id="btnAgregarSeleccion">Agregar selección al carrito</button>
+    </div>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+      <button class="btn btn-azul" id="btnMasDe100">
+        🛒 Compras por mayor
+      </button>
+      <p class="texto-chico">
+        Atención para negocios, eventos y pedidos grandes.
+      </p>
+    </div>
+
+    <div class="carrito-box">
+      <h2>🛒 Carrito</h2>
+      <div id="listaCarrito" class="vacio">Todavía no agregaste pollos.</div>
+      <div class="total" id="totalCarrito">Total: $0</div>
+      <button class="btn-whatsapp" id="btnFinalizar">Confirmar pedido</button>
+
+      <div id="formularioPedido" style="display:none; margin-top:15px;">
+        <input type="text" id="nombreCliente" placeholder="Tu nombre">
+
+        <select id="metodoPago" style="width:100%; padding:11px; margin-bottom:10px; border:1px solid #ccc; border-radius:8px; font-size:15px;">
+          <option value="">Seleccioná cómo pagar</option>
+          <option value="efectivo">Pago al retirar</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+
+        <div id="boxTransferencia" style="display:none; margin-top:10px;">
+          <div class="info-box" style="margin-bottom:10px;">
+            <p style="margin:0 0 8px 0;"><strong>Alias:</strong> torta.pava.canasto</p>
+            <p style="margin:0;">Después de transferir, mandanos el comprobante por WhatsApp.</p>
+          </div>
+
+          <button class="btn btn-azul" id="btnComprobanteWhatsapp">
+            Enviar comprobante por WhatsApp
+          </button>
+        </div>
+
+        <button class="btn btn-agregar" id="btnGuardarPedido">
+          Finalizar pedido
+        </button>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+      <button class="btn btn-azul" id="btnComoComprar">
+        💡 ¿Cómo comprar?
+      </button>
+    </div>
+
+    <div id="boxComoComprar" class="info-box" style="display:none;">
+  <h2>💡 Cómo comprar</h2>
+
+  <p>1️⃣ Cada pollo ya tiene su peso y precio.<br>
+  Podés verlo en cada tarjeta.</p>
+
+  <p>2️⃣ Tocá "Agregar al carrito" en los pollos que quieras.</p>
+
+  <p>3️⃣ Si querés varios, usá la compra múltiple.<br>
+  Escribí los números (ej: 1,3,5).</p>
+
+  <p>4️⃣ El sistema calcula todo automáticamente.</p>
+
+  <p>5️⃣ Cuando termines, tocá "Confirmar pedido".</p>
+
+  <p>6️⃣ Escribí tu nombre.</p>
+
+  <p>7️⃣ Elegí tu forma de pago.</p>
+</div>
+
+    <div class="info-box">
+  <h2>📍 Pago y retiro</h2>
+
+  <p><strong>Dirección:</strong> Juan Clizcagne 596</p>
+  <p><strong>Localidad:</strong> Carnerillo</p>
+  <p><strong>Importante:</strong> si no retirás dentro de 4 horas hábiles, el producto vuelve a la venta.</p>
+
+  <div class="metodos-pago">
+    <details class="pago-item">
+      <summary>💵 Pago en efectivo al retirar</summary>
+      <div class="pago-contenido">
+        Podés pagar en efectivo al momento de retirar tu pedido.
+      </div>
+    </details>
+
+    <details class="pago-item">
+      <summary>🏦 Transferencia</summary>
+      <div class="pago-contenido">
+        Alias: <strong>torta.pava.canasto</strong><br>
+        Después de transferir, mandanos el comprobante por WhatsApp.
+      </div>
+    </details>
+  </div>
+</div>
+  
+
+  <footer>
+    El Piamonte - Pedidos por WhatsApp
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      updateDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      getDocs,
+      serverTimestamp,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBcpFBsUg-bABEz1ufe9NJOOKESNJPaKro",
+      authDomain: "polleria-nileo.firebaseapp.com",
+      projectId: "polleria-nileo",
+      storageBucket: "polleria-nileo.firebasestorage.app",
+      messagingSenderId: "171361355026",
+      appId: "1:171361355026:web:f0bae9752cceef1d58dfcb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const numeroWhatsApp = "5493586001825";
+    const CLAVE_ADMIN = "9631";
+    const MAX_POLLOS = 100;
+
+    let pollos = [];
+    let carrito = [];
+    let seleccionMultipleActual = [];
+    let pedidos = [];
+
+    const productosDiv = document.getElementById("productos");
+    const listaCarrito = document.getElementById("listaCarrito");
+    const totalCarrito = document.getElementById("totalCarrito");
+    const estadoStock = document.getElementById("estadoStock");
+    const panelOculto = document.getElementById("panelOculto");
+    const headerAdmin = document.getElementById("headerAdmin");
+    const btnCerrarAdmin = document.getElementById("btnCerrarAdmin");
+    const btnAgregarAdmin = document.getElementById("btnAgregarAdmin");
+    const listaAdmin = document.getElementById("listaAdmin");
+    const contadorAdmin = document.getElementById("contadorAdmin");
+    const btnFinalizar = document.getElementById("btnFinalizar");
+    const pesoAdminInput = document.getElementById("pesoAdmin");
+    const precioPreview = document.getElementById("precioPreview");
+    const mensajeDiv = document.getElementById("mensaje");
+    const formularioPedido = document.getElementById("formularioPedido");
+    const nombreClienteInput = document.getElementById("nombreCliente");
+    const metodoPagoSelect = document.getElementById("metodoPago");
+    const boxTransferencia = document.getElementById("boxTransferencia");
+    const btnComprobanteWhatsapp = document.getElementById("btnComprobanteWhatsapp");
+    const btnGuardarPedido = document.getElementById("btnGuardarPedido");
+    const listaPedidosAdmin = document.getElementById("listaPedidosAdmin");
+    const inputNumeros = document.getElementById("inputNumeros");
+    const resultadoMayorista = document.getElementById("resultadoMayorista");
+    const btnProcesarNumeros = document.getElementById("btnProcesarNumeros");
+    const btnAgregarSeleccion = document.getElementById("btnAgregarSeleccion");
+    const btnMasDe100 = document.getElementById("btnMasDe100");
+    const btnComoComprar = document.getElementById("btnComoComprar");
+    const boxComoComprar = document.getElementById("boxComoComprar");
+    const btnWhatsappFloat = document.getElementById("btnWhatsappFloat");
+
+    if (btnComoComprar) {
+      btnComoComprar.addEventListener("click", () => {
+        if (boxComoComprar.style.display === "none") {
+          boxComoComprar.style.display = "block";
+        } else {
+          boxComoComprar.style.display = "none";
+        }
+      });
+    }
+
+    function mostrarMensaje(texto, tipo = "ok") {
+      mensajeDiv.textContent = texto;
+      mensajeDiv.className = `mensaje ${tipo}`;
+      setTimeout(() => {
+        mensajeDiv.className = "mensaje";
+        mensajeDiv.textContent = "";
+      }, 3000);
+    }
+
+    function formatearPrecio(numero) {
+      return "$" + (Number(numero) || 0).toLocaleString("es-AR");
+    }
+
+    function mostrarFormularioPedido() {
+      if (carrito.length === 0) {
+        alert("Primero agregá al menos un pollo al carrito.");
+        return;
+      }
+
+      if (formularioPedido.style.display === "none") {
+        formularioPedido.style.display = "block";
+      } else {
+        formularioPedido.style.display = "none";
+        boxTransferencia.style.display = "none";
+        metodoPagoSelect.value = "";
+      }
+    }
+
+    function actualizarVistaPago() {
+      const valor = metodoPagoSelect.value;
+
+      if (valor === "transferencia") {
+        boxTransferencia.style.display = "block";
+      } else {
+        boxTransferencia.style.display = "none";
+      }
+    }
+
+    function obtenerPrecioAutomatico(peso) {
+      const pesoNumero = Number(peso) || 0;
+      return pesoNumero < 3.5 ? 4500 : 4000;
+    }
+
+    function actualizarEstadoStock() {
+      estadoStock.textContent = `Stock disponible: ${pollos.length} pollo${pollos.length === 1 ? "" : "s"}`;
+      contadorAdmin.textContent = `Pollos cargados: ${pollos.length} / ${MAX_POLLOS}`;
+    }
+
+    function actualizarPrecioPreview() {
+      const peso = Number(pesoAdminInput.value) || 0;
+
+      if (peso <= 0) {
+        precioPreview.textContent = "Precio por kg: $0 | Total: $0";
+        return;
+      }
+
+      const precioKg = obtenerPrecioAutomatico(peso);
+      const total = Math.round(peso * precioKg);
+
+      precioPreview.textContent = `Precio por kg: ${formatearPrecio(precioKg)} | Total: ${formatearPrecio(total)}`;
+    }
+
+    function idsReservadosEnCarrito() {
+      const ids = new Set();
+
+      carrito.forEach((item) => {
+        if (item.tipo === "individual") {
+          ids.add(item.id);
+        }
+
+        if (item.tipo === "multiple") {
+          item.ids.forEach(id => ids.add(id));
+        }
+      });
+
+      return ids;
+    }
+
+    async function reservarPolloEnFirebase(id) {
+      const ref = doc(db, "pollos", id);
+
+      await runTransaction(db, async (transaction) => {
+        const snap = await transaction.get(ref);
+
+        if (!snap.exists()) {
+          throw new Error("El pollo ya no existe.");
+        }
+
+        const data = snap.data();
+        const estadoActual = data.estado || "disponible";
+
+        if (estadoActual !== "disponible") {
+          throw new Error("Ese pollo ya no está disponible.");
+        }
+
+        transaction.update(ref, {
+          estado: "reservado"
+        });
+      });
+    }
+
+    async function reservarPollosMultiplesEnFirebase(seleccionados) {
+      await runTransaction(db, async (transaction) => {
+        const refs = seleccionados.map((pollo) => doc(db, "pollos", pollo.id));
+        const snaps = [];
+
+        for (const ref of refs) {
+          const snap = await transaction.get(ref);
+          snaps.push(snap);
+        }
+
+        for (let i = 0; i < snaps.length; i++) {
+          const snap = snaps[i];
+          const pollo = seleccionados[i];
+
+          if (!snap.exists()) {
+            throw new Error(`El pollo número ${pollo.numero} ya no existe.`);
+          }
+
+          const data = snap.data();
+          const estadoActual = data.estado || "disponible";
+
+          if (estadoActual !== "disponible") {
+            throw new Error(`El pollo número ${pollo.numero} ya no está disponible.`);
+          }
+        }
+
+        for (const ref of refs) {
+          transaction.update(ref, {
+            estado: "reservado"
+          });
+        }
+      });
+    }
+
+    function crearProductos() {
+      productosDiv.innerHTML = "";
+
+      if (pollos.length === 0) {
+        productosDiv.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1;">
+            <div class="card-contenido">
+              <h3>No hay pollos cargados todavía</h3>
+              <p class="peso">Entrá al panel oculto para empezar a cargarlos.</p>
+            </div>
+          </div>
+        `;
+        actualizarEstadoStock();
+        return;
+      }
+
+      const reservados = idsReservadosEnCarrito();
+
+      pollos.forEach((pollo, index) => {
+        const total = Math.round((Number(pollo.peso) || 0) * (Number(pollo.precioKg) || 0));
+        const numero = index + 1;
+        const estadoPollo = pollo.estado || "disponible";
+        const yaReservado = reservados.has(pollo.id) || estadoPollo === "reservado";
+        const textoBoton = estadoPollo === "reservado"
+          ? "Reservado"
+          : (yaReservado ? "Agregado al carrito" : "Agregar al carrito");
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const imagenHTML = pollo.imagen
+          ? `<img src="${pollo.imagen}" alt="${pollo.nombre}">`
+          : `<div class="sin-imagen">🐔 Sin imagen</div>`;
+
+        card.innerHTML = `
+          ${imagenHTML}
+          <div class="card-contenido">
+            <p class="numero-pollo">N° ${numero}</p>
+            <h3>${pollo.nombre}</h3>
+            <p class="peso">Peso: ${pollo.peso} kg</p>
+            <p class="precio-kg">${formatearPrecio(pollo.precioKg)} por kg</p>
+            <p class="peso">Estado: ${estadoPollo}</p>
+            <div class="precio-total">${formatearPrecio(total)}</div>
+
+            <button class="btn btn-agregar" data-id="${pollo.id}" ${yaReservado ? "disabled" : ""}>
+              ${textoBoton}
+            </button>
+          </div>
+        `;
+
+        productosDiv.appendChild(card);
+      });
+
+      productosDiv.querySelectorAll(".btn-agregar[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          agregarAlCarrito(id);
+        });
+      });
+
+      actualizarEstadoStock();
+    }
+
+    function renderizarListaAdmin() {
+      listaAdmin.innerHTML = "";
+
+      if (pollos.length === 0) {
+        listaAdmin.innerHTML = `<div class="vacio">Todavía no cargaste pollos.</div>`;
+        return;
+      }
+
+      pollos.forEach((pollo, index) => {
+        const total = Math.round((Number(pollo.peso) || 0) * (Number(pollo.precioKg) || 0));
+        const numero = index + 1;
+
+        const div = document.createElement("div");
+        div.className = "item-admin";
+        div.innerHTML = `
+          <div class="item-texto-admin">N° ${numero} - ${pollo.nombre} - ${pollo.peso} kg - ${formatearPrecio(total)}</div>
+          <button class="btn-eliminar-admin" data-id="${pollo.id}">Eliminar</button>
+        `;
+
+        listaAdmin.appendChild(div);
+      });
+
+      listaAdmin.querySelectorAll(".btn-eliminar-admin").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          await eliminarPolloAdmin(id);
+        });
+      });
+    }
+
+    async function agregarPolloAdmin() {
+      if (pollos.length >= MAX_POLLOS) {
+        alert("Llegaste al máximo de 100 pollos.");
+        return;
+      }
+
+      const nombreBase = document.getElementById("nombreAdmin").value.trim();
+      const peso = Number(document.getElementById("pesoAdmin").value);
+      const imagen = document.getElementById("imagenAdmin").value.trim();
+
+      if (!peso || peso <= 0) {
+        alert("Completá el peso correctamente.");
+        return;
+      }
+
+      const precioKg = obtenerPrecioAutomatico(peso);
+      const nombreFinal = nombreBase ? nombreBase : `Pollo ${peso} kg`;
+
+      await addDoc(collection(db, "pollos"), {
+        nombre: nombreFinal,
+        peso,
+        precioKg,
+        imagen,
+        creadoEn: serverTimestamp(),
+        estado: "disponible"
+      });
+
+      document.getElementById("nombreAdmin").value = "";
+      document.getElementById("pesoAdmin").value = "";
+      document.getElementById("imagenAdmin").value = "";
+      actualizarPrecioPreview();
+
+      mostrarMensaje("Pollo agregado correctamente.");
+    }
+
+    async function eliminarPolloAdmin(id) {
+      carrito = carrito.filter(item => {
+        if (item.tipo === "individual") {
+          return item.id !== id;
+        }
+        if (item.tipo === "multiple") {
+          return !item.ids.includes(id);
+        }
+        return true;
+      });
+
+      await deleteDoc(doc(db, "pollos", id));
+      renderizarCarrito();
+      crearProductos();
+      mostrarMensaje("Pollo eliminado correctamente.");
+    }
+
+    async function agregarAlCarrito(id) {
+      const pollo = pollos.find((p) => p.id === id);
+      if (!pollo) return;
+
+      const yaReservado = idsReservadosEnCarrito().has(id);
+      if (yaReservado) {
+        alert("Ese pollo ya está reservado en el carrito.");
+        return;
+      }
+
+      if ((pollo.estado || "disponible") !== "disponible") {
+        alert("Ese pollo ya no está disponible.");
+        return;
+      }
+
+      try {
+        await reservarPolloEnFirebase(id);
+
+        carrito.push({
+          tipo: "individual",
+          id: pollo.id,
+          nombre: pollo.nombre,
+          peso: pollo.peso,
+          precioKg: pollo.precioKg,
+          total: Math.round((Number(pollo.peso) || 0) * (Number(pollo.precioKg) || 0))
+        });
+
+        renderizarCarrito();
+        crearProductos();
+        mostrarMensaje("Pollo agregado al carrito.");
+      } catch (error) {
+        console.error(error);
+        alert(error.message || "No se pudo reservar ese pollo.");
+      }
+    }
+
+    function procesarSeleccionNumeros() {
+      const texto = inputNumeros.value.trim();
+
+      if (!texto) {
+        alert("Escribí los números de los pollos.");
+        return null;
+      }
+
+      const numeros = texto
+        .split(",")
+        .map(n => Number(n.trim()))
+        .filter(n => !isNaN(n) && n > 0);
+
+      if (numeros.length === 0) {
+        alert("Formato incorrecto. Ejemplo válido: 1,3,5");
+        return null;
+      }
+
+      const numerosUnicos = [...new Set(numeros)];
+      const reservados = idsReservadosEnCarrito();
+      const seleccionados = [];
+
+      for (const numero of numerosUnicos) {
+        const pollo = pollos[numero - 1];
+
+        if (!pollo) {
+          alert(`El pollo número ${numero} no existe.`);
+          return null;
+        }
+
+        if ((pollo.estado || "disponible") !== "disponible") {
+          alert(`El pollo número ${numero} no está disponible.`);
+          return null;
+        }
+
+        if (reservados.has(pollo.id)) {
+          alert(`El pollo número ${numero} ya está reservado en tu carrito.`);
+          return null;
+        }
+
+        seleccionados.push({
+          numero,
+          ...pollo
+        });
+      }
+
+      if (seleccionados.length < 2) {
+        alert("Para compra múltiple escribí al menos 2 números.");
+        return null;
+      }
+
+      let pesoTotal = 0;
+      let total = 0;
+
+      seleccionados.forEach((p) => {
+        pesoTotal += Number(p.peso);
+        total += Number(p.peso) * Number(p.precioKg);
+      });
+
+      const promedio = pesoTotal / seleccionados.length;
+
+      seleccionMultipleActual = seleccionados;
+
+      resultadoMayorista.innerHTML = `
+        Cantidad: ${seleccionados.length} pollos<br>
+        Números: ${seleccionados.map(p => p.numero).join(", ")}<br>
+        Peso promedio: ${promedio.toFixed(2)} kg<br>
+        Total: ${formatearPrecio(total)}
+      `;
+
+      return {
+        seleccionados,
+        promedio,
+        total
+      };
+    }
+
+    async function agregarSeleccionAlCarrito() {
+      const resultado = procesarSeleccionNumeros();
+      if (!resultado) return;
+
+      const { seleccionados, promedio, total } = resultado;
+
+      try {
+        await reservarPollosMultiplesEnFirebase(seleccionados);
+
+        carrito.push({
+          tipo: "multiple",
+          ids: seleccionados.map(p => p.id),
+          numeros: seleccionados.map(p => p.numero),
+          cantidad: seleccionados.length,
+          promedio: promedio,
+          total: Math.round(total)
+        });
+
+        inputNumeros.value = "";
+        seleccionMultipleActual = [];
+        resultadoMayorista.innerHTML = `Resultado: -`;
+
+        renderizarCarrito();
+        crearProductos();
+        mostrarMensaje("Selección agregada al carrito.");
+      } catch (error) {
+        console.error(error);
+        alert(error.message || "No se pudo reservar la selección.");
+      }
+    }
+
+    async function quitarDelCarrito(index) {
+      const item = carrito[index];
+      if (!item) return;
+
+      if (item.tipo === "individual") {
+        await updateDoc(doc(db, "pollos", item.id), {
+          estado: "disponible"
+        });
+      }
+
+      if (item.tipo === "multiple") {
+        for (const id of item.ids) {
+          await updateDoc(doc(db, "pollos", id), {
+            estado: "disponible"
+          });
+        }
+      }
+
+      carrito.splice(index, 1);
+      renderizarCarrito();
+      crearProductos();
+    }
+
+    function renderizarCarrito() {
+      if (carrito.length === 0) {
+        listaCarrito.innerHTML = "Todavía no agregaste pollos.";
+        listaCarrito.className = "vacio";
+        totalCarrito.textContent = "Total: $0";
+        return;
+      }
+
+      listaCarrito.className = "";
+      listaCarrito.innerHTML = "";
+
+      let totalGeneral = 0;
+
+      carrito.forEach((item, index) => {
+        totalGeneral += Number(item.total) || 0;
+
+        const div = document.createElement("div");
+        div.className = "item-carrito";
+
+        if (item.tipo === "multiple") {
+          div.innerHTML = `
+            <div class="item-texto-carrito">
+              <strong>Compra múltiple</strong><br>
+              Pollos: ${item.numeros.join(", ")}<br>
+              Cantidad: ${item.cantidad}<br>
+              Peso promedio: ${item.promedio.toFixed(2)} kg<br>
+              ${formatearPrecio(item.total)}
+            </div>
+            <button class="btn-quitar-carrito" data-index="${index}">Quitar</button>
+          `;
+        } else {
+          div.innerHTML = `
+            <div class="item-texto-carrito">${item.nombre} (${item.peso} kg) - ${formatearPrecio(item.total)}</div>
+            <button class="btn-quitar-carrito" data-index="${index}">Quitar</button>
+          `;
+        }
+
+        listaCarrito.appendChild(div);
+      });
+
+      listaCarrito.querySelectorAll(".btn-quitar-carrito").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const index = Number(btn.getAttribute("data-index"));
+          quitarDelCarrito(index);
+        });
+      });
+
+      totalCarrito.textContent = "Total: " + formatearPrecio(totalGeneral);
+    }
+
+    async function marcarComoEntregado(pedido) {
+      if (!pedido || pedido.estadoPedido === "entregado") return;
+
+      try {
+        const items = pedido.items || [];
+
+        for (const item of items) {
+          if (item.tipo === "individual" && item.id) {
+            await deleteDoc(doc(db, "pollos", item.id));
+          }
+
+          if (item.tipo === "multiple" && Array.isArray(item.ids)) {
+            for (const id of item.ids) {
+              await deleteDoc(doc(db, "pollos", id));
+            }
+          }
+        }
+
+        await updateDoc(doc(db, "pedidos", pedido.id), {
+          estadoPedido: "entregado"
+        });
+
+        mostrarMensaje("Pedido marcado como entregado.");
+      } catch (error) {
+        console.error(error);
+        mostrarMensaje("No se pudo marcar el pedido como entregado.", "error");
+      }
+    }
+
+    async function liberarPedido(pedido) {
+      if (!pedido || pedido.estadoPedido === "liberado") return;
+
+      try {
+        const items = pedido.items || [];
+
+        for (const item of items) {
+          if (item.tipo === "individual" && item.id) {
+            await updateDoc(doc(db, "pollos", item.id), {
+              estado: "disponible"
+            });
+          }
+
+          if (item.tipo === "multiple" && Array.isArray(item.ids)) {
+            for (const id of item.ids) {
+              await updateDoc(doc(db, "pollos", id), {
+                estado: "disponible"
+              });
+            }
+          }
+        }
+
+        await updateDoc(doc(db, "pedidos", pedido.id), {
+          estadoPedido: "liberado"
+        });
+
+        mostrarMensaje("Pedido liberado correctamente.");
+      } catch (error) {
+        console.error(error);
+        mostrarMensaje("No se pudo liberar el pedido.", "error");
+      }
+    }
+
+    function renderizarPedidosAdmin() {
+      listaPedidosAdmin.innerHTML = "";
+
+      if (pedidos.length === 0) {
+        listaPedidosAdmin.innerHTML = `<div class="vacio">Todavía no hay pedidos guardados.</div>`;
+        return;
+      }
+
+      pedidos.forEach((pedido) => {
+        const itemsTexto = (pedido.items || []).map((item) => {
+          if (item.tipo === "multiple") {
+            return `Compra múltiple (${item.numeros.join(", ")})`;
+          }
+          return `${item.nombre} (${item.peso} kg)`;
+        }).join(" | ");
+
+        const esPendiente = (pedido.estadoPedido || "pendiente") === "pendiente";
+
+        const div = document.createElement("div");
+        div.className = "item-admin";
+        div.innerHTML = `
+          <div class="item-texto-admin">
+            <strong>${pedido.nombreCliente}</strong><br>
+            Pago: ${pedido.metodoPago}<br>
+            Estado: ${pedido.estadoPedido || "pendiente"}<br>
+            Total: ${formatearPrecio(pedido.total)}<br>
+            Pedido: ${itemsTexto}
+          </div>
+
+          <div class="acciones-pedido-admin">
+            <button class="btn-pedido-entregado" data-id="${pedido.id}" ${esPendiente ? "" : "disabled"}>
+              Entregado
+            </button>
+
+            <button class="btn-pedido-liberar" data-id="${pedido.id}" ${esPendiente ? "" : "disabled"}>
+              Liberar
+            </button>
+          </div>
+        `;
+
+        listaPedidosAdmin.appendChild(div);
+
+        const btnEntregado = div.querySelector(".btn-pedido-entregado");
+        const btnLiberar = div.querySelector(".btn-pedido-liberar");
+
+        if (btnEntregado) {
+          btnEntregado.addEventListener("click", async () => {
+            await marcarComoEntregado(pedido);
+          });
+        }
+
+        if (btnLiberar) {
+          btnLiberar.addEventListener("click", async () => {
+            await liberarPedido(pedido);
+          });
+        }
+      });
+    }
+
+    async function guardarPedido() {
+      if (carrito.length === 0) {
+        alert("Primero agregá al menos un pollo al carrito.");
+        return;
+      }
+
+      const nombreCliente = nombreClienteInput.value.trim();
+      const metodoPago = metodoPagoSelect.value;
+
+      if (!nombreCliente) {
+        alert("Escribí tu nombre.");
+        return;
+      }
+
+      if (!metodoPago) {
+        alert("Seleccioná cómo pagar.");
+        return;
+      }
+
+      let totalGeneral = 0;
+
+      const itemsPedido = carrito.map((item) => {
+        totalGeneral += Number(item.total) || 0;
+
+        if (item.tipo === "multiple") {
+          return {
+            tipo: "multiple",
+            ids: item.ids,
+            numeros: item.numeros,
+            cantidad: item.cantidad,
+            promedio: item.promedio,
+            total: item.total
+          };
+        }
+
+        return {
+          tipo: "individual",
+          id: item.id,
+          nombre: item.nombre,
+          peso: item.peso,
+          total: item.total
+        };
+      });
+
+      await addDoc(collection(db, "pedidos"), {
+        nombreCliente,
+        metodoPago,
+        estadoPedido: "pendiente",
+        total: totalGeneral,
+        items: itemsPedido,
+        creadoEn: serverTimestamp()
+      });
+
+      carrito = [];
+      seleccionMultipleActual = [];
+      inputNumeros.value = "";
+      resultadoMayorista.innerHTML = `Resultado: -`;
+      nombreClienteInput.value = "";
+      metodoPagoSelect.value = "";
+      boxTransferencia.style.display = "none";
+      formularioPedido.style.display = "none";
+
+      renderizarCarrito();
+      crearProductos();
+      mostrarMensaje("✅ Perfecto, tu pedido ya quedó registrado. Podés pasar a retirarlo por la dirección indicada. ¡Te esperamos!");
+alert("✅ Perfecto, tu pedido ya quedó registrado.\n\nPodés pasar a retirarlo por la dirección indicada. ¡Te esperamos!");
+    }
+
+    async function enviarPedidoWhatsApp() {
+      if (carrito.length === 0) {
+        alert("Primero agregá al menos un pollo al carrito.");
+        return;
+      }
+
+      const nombreCliente = prompt("Escribí tu nombre:");
+      if (!nombreCliente) return;
+
+      const snapshot = await getDocs(collection(db, "pollos"));
+      const docsDisponibles = snapshot.docs.map(docItem => ({
+        id: docItem.id,
+        ref: docItem.ref,
+        data: docItem.data()
+      }));
+
+      const idsDisponibles = new Set(docsDisponibles.map(d => d.id));
+      const idsNecesarios = [];
+
+      carrito.forEach((item) => {
+        if (item.tipo === "individual") {
+          idsNecesarios.push(item.id);
+        } else if (item.tipo === "multiple") {
+          item.ids.forEach(id => idsNecesarios.push(id));
+        }
+      });
+
+      const faltantes = idsNecesarios.filter(id => !idsDisponibles.has(id));
+      if (faltantes.length > 0) {
+        alert("Algunos pollos ya no están disponibles. Revisá el carrito.");
+        carrito = carrito.filter(item => {
+          if (item.tipo === "individual") {
+            return idsDisponibles.has(item.id);
+          }
+          if (item.tipo === "multiple") {
+            return item.ids.every(id => idsDisponibles.has(id));
+          }
+          return true;
+        });
+        renderizarCarrito();
+        crearProductos();
+        return;
+      }
+
+      let mensaje = `🛒 Nuevo pedido - El Piamonte\n\n`;
+      mensaje += `Hola, soy ${nombreCliente}. Quiero hacer este pedido:\n\n`;
+
+      let totalGeneral = 0;
+
+      carrito.forEach((item) => {
+        if (item.tipo === "multiple") {
+          mensaje += `- Compra múltiple\n`;
+          mensaje += `  Pollos: ${item.numeros.join(", ")}\n`;
+          mensaje += `  Cantidad: ${item.cantidad}\n`;
+          mensaje += `  Peso promedio: ${item.promedio.toFixed(2)} kg\n`;
+          mensaje += `  Total: ${formatearPrecio(item.total)}\n`;
+        } else {
+          mensaje += `- ${item.nombre} (${item.peso} kg) = ${formatearPrecio(item.total)}\n`;
+        }
+
+        totalGeneral += Number(item.total) || 0;
+      });
+
+      mensaje += `\n💰 Total: ${formatearPrecio(totalGeneral)}`;
+      mensaje += `\n📍 Retiro en: Juan Clizcagne 596`;
+      mensaje += `\n📍 Localidad: Carnerillo`;
+      mensaje += `\n💳 Alias para transferencia: torta.pava.canasto`;
+      mensaje += `\n\nDespués de transferir, mandanos el comprobante por WhatsApp.`;
+      mensaje += `\n\n⏰ Importante: si no se retira dentro de 4 horas hábiles, el producto vuelve a la venta.`;
+
+      for (const item of carrito) {
+        if (item.tipo === "individual") {
+          await deleteDoc(doc(db, "pollos", item.id));
+        } else if (item.tipo === "multiple") {
+          for (const id of item.ids) {
+            await deleteDoc(doc(db, "pollos", id));
+          }
+        }
+      }
+
+      carrito = [];
+      seleccionMultipleActual = [];
+      inputNumeros.value = "";
+      resultadoMayorista.innerHTML = `Resultado: -`;
+      renderizarCarrito();
+      crearProductos();
+
+      mostrarMensaje("Pedido confirmado correctamente.");
+      return;
+    }
+
+    function abrirConsultaMayorista() {
+      const mensaje = "Hola, quiero consultar por compras por mayor.\n\n" +
+        "Nombre:\n" +
+        "Cantidad aproximada:\n" +
+        "Fecha:\n" +
+        "Detalle del pedido:\n";
+
+      const url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensaje);
+      window.location.href = url;
+    }
+
+    function abrirConsultaWhatsApp() {
+      const mensaje = "Hola! 👋\n\n" +
+        "Quiero hacer una consulta o enviar un comprobante de transferencia.\n\n" +
+        "Nombre:\n" +
+        "Detalle:\n";
+
+      const url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensaje);
+      window.location.href = url;
+    }
+
+    headerAdmin && headerAdmin.addEventListener("click", () => {
+      if (!panelOculto.classList.contains("activo")) {
+        const clave = prompt("Ingresar clave de administrador:");
+        if (clave === CLAVE_ADMIN) {
+          panelOculto.classList.add("activo");
+        } else if (clave !== null) {
+          alert("Clave incorrecta.");
+        }
+      } else {
+        panelOculto.classList.remove("activo");
+      }
+    });
+
+    btnCerrarAdmin.addEventListener("click", (e) => {
+      e.stopPropagation();
+      panelOculto.classList.remove("activo");
+    });
+
+    btnAgregarAdmin.addEventListener("click", agregarPolloAdmin);
+    btnFinalizar.addEventListener("click", mostrarFormularioPedido);
+    pesoAdminInput.addEventListener("input", actualizarPrecioPreview);
+    btnProcesarNumeros.addEventListener("click", procesarSeleccionNumeros);
+    btnAgregarSeleccion.addEventListener("click", agregarSeleccionAlCarrito);
+
+    metodoPagoSelect.addEventListener("change", actualizarVistaPago);
+    metodoPagoSelect.addEventListener("click", actualizarVistaPago);
+
+    if (btnComprobanteWhatsapp) {
+      btnComprobanteWhatsapp.addEventListener("click", abrirConsultaWhatsApp);
+    }
+
+    if (btnGuardarPedido) {
+  btnGuardarPedido.addEventListener("click", () => {
+    console.log("CLICK FINALIZAR"); 
+    guardarPedido();
+  });
+}
+
+    if (btnMasDe100) {
+      btnMasDe100.addEventListener("click", abrirConsultaMayorista);
+    }
+
+    if (btnWhatsappFloat) {
+      btnWhatsappFloat.addEventListener("click", (e) => {
+        e.preventDefault();
+        abrirConsultaWhatsApp();
+      });
+    }
+
+    const q = query(collection(db, "pollos"), orderBy("creadoEn", "desc"));
+
+    onSnapshot(q, (snapshot) => {
+      pollos = snapshot.docs.map((docItem) => ({
+        id: docItem.id,
+        ...docItem.data()
+      }));
+
+      carrito = carrito.filter(item => {
+        if (item.tipo === "individual") {
+          return pollos.some(p => p.id === item.id);
+        }
+
+        if (item.tipo === "multiple") {
+          return item.ids.every(id => pollos.some(p => p.id === id));
+        }
+
+        return true;
+      });
+
+      crearProductos();
+      renderizarListaAdmin();
+      renderizarCarrito();
+    }, (error) => {
+      console.error(error);
+      mostrarMensaje("No se pudieron cargar los pollos desde Firebase.", "error");
+    });
+
+    const qPedidos = query(collection(db, "pedidos"), orderBy("creadoEn", "desc"));
+
+    onSnapshot(qPedidos, (snapshot) => {
+      pedidos = snapshot.docs.map((docItem) => ({
+        id: docItem.id,
+        ...docItem.data()
+      }));
+
+      renderizarPedidosAdmin();
+    }, (error) => {
+      console.error(error);
+      mostrarMensaje("No se pudieron cargar los pedidos.", "error");
+    });
+
+    actualizarPrecioPreview();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+
+  <div class="whatsapp-container">
+    <a href="#" class="btn-whatsapp-float" id="btnWhatsappFloat">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+    <span class="whatsapp-text">Consultas y comprobantes</span>
+  </div>
+</body>
+</html>
