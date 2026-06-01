@@ -544,34 +544,7 @@
   <div class="contenedor">
     <div id="mensaje" class="mensaje"></div>
 
-    <div id="adminPanel">
-      <div class="admin-box" id="panelOculto">
-        <div class="admin-acciones">
-          <button class="btn-cerrar-admin" id="btnCerrarAdmin">Cerrar panel</button>
-        </div>
-
-        <h2>🔒 Panel oculto</h2>
-        <div class="contador-admin" id="contadorAdmin">Pollos cargados: 0 / 100</div>
-        <div class="admin-texto">
-          Podés cargar hasta 100 pollos.<br>
-          Precio automático: menos de 3,5 kg = $4.500/kg | 3,5 kg o más = $4.000/kg
-        </div>
-
-        <input type="text" id="nombreAdmin" placeholder="Nombre del pollo (opcional)">
-        <input type="number" id="pesoAdmin" step="0.001" placeholder="Peso en kg. Ej: 2.8">
-        <input type="text" id="imagenAdmin" placeholder="URL de imagen (opcional)">
-
-        <div class="precio-preview" id="precioPreview">Precio por kg: $0 | Total: $0</div>
-
-        <button class="btn btn-agregar" id="btnAgregarAdmin">Agregar pollo</button>
-
-        <h2 style="margin-top:25px;">Pollos cargados</h2>
-        <div id="listaAdmin"></div>
-
-        <h2 style="margin-top:25px;">Pedidos recibidos</h2>
-        <div id="listaPedidosAdmin"></div>
-      </div>
-    </div>
+    
 
     <h2 class="seccion-titulo">Pollos disponibles</h2>
     <div class="estado-stock" id="estadoStock">Stock disponible: 0 pollos</div>
@@ -1572,18 +1545,18 @@ alert("✅ Perfecto, tu pedido ya quedó registrado.\n\nPodés pasar a retirarlo
       if (!panelOculto.classList.contains("activo")) {
         const clave = prompt("Ingresar clave de administrador:");
         if (clave === CLAVE_ADMIN) {
-          panelOculto.classList.add("activo");
+          // panel desactivado en demo
         } else if (clave !== null) {
           alert("Clave incorrecta.");
         }
       } else {
-        panelOculto.classList.remove("activo");
+        // panel desactivado en demo
       }
     });
 
     btnCerrarAdmin.addEventListener("click", (e) => {
       e.stopPropagation();
-      panelOculto.classList.remove("activo");
+      // panel desactivado en demo
     });
 
     btnAgregarAdmin.addEventListener("click", agregarPolloAdmin);
